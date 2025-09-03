@@ -1,0 +1,93 @@
+spring:
+  application:
+    name: ulak
+  kafka:
+    bootstrap-servers: kafka.local:9092
+    main-mail-claster:
+      bootstrap-servers: kafka.local:9092
+      topic: send-mail-topic
+      producer:
+        key-serializer: org.apache.kafka.common.serialization.StringSerializer
+        value-serializer: org.apache.kafka.common.serialization.StringSerializer
+        acks: all
+        retries: 3
+        batch-size: 16384
+        linger-ms: 1
+        buffer-memory: 33554432
+      consumer:
+        group-id: main-consumer-group
+        key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+        value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+        concurrency: 1
+        properties:
+          max.poll.records: 1000
+          fetch.max.bytes: 52428800
+          enable.auto.commit: false
+          session.timeout.ms: 30000
+          auto.offset.reset: earliest
+
+    retry-mail-claster:
+      bootstrap-servers: kafka.local:9092
+      topic: send-mail-retry-topic
+      producer:
+        key-serializer: org.apache.kafka.common.serialization.StringSerializer
+        value-serializer: org.apache.kafka.common.serialization.StringSerializer
+        acks: all
+        retries: 3
+        batch-size: 16384
+        linger-ms: 1
+        buffer-memory: 33554432
+      consumer:
+        group-id: retry-consumer-group
+        key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+        value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+        max-retries: 5
+        concurrency: 1
+        retry-interval-minutes: 15
+        retry-duration-minutes: 15
+        properties:
+          max.poll.records: 1000
+          fetch.max.bytes: 52428800
+          enable.auto.commit: false
+          session.timeout.ms: 30000
+          auto.offset.reset: earliest
+
+    dead-letter-mail-claster:
+      bootstrap-servers: kafka.local:9092
+      topic: send-mail-dead-letter-topic
+      producer:
+        key-serializer: org.apache.kafka.common.serialization.StringSerializer
+        value-serializer: org.apache.kafka.common.serialization.StringSerializer
+        acks: all
+        retries: 3
+        batch-size: 16384
+        linger-ms: 1
+        buffer-memory: 33554432
+      consumer:
+        group-id: dead-letter-consumer-group
+        key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+        value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+        concurrency: 1
+        properties:
+          max.poll.records: 1000
+          fetch.max.bytes: 52428800
+          enable.auto.commit: false
+          session.timeout.ms: 30000
+          auto.offset.reset: earliest
+
+  mail:
+    host: smtp.example.com
+    port: 587
+    username: your_username
+    password: your_password
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+kafka:
+  main-consuming-topic: send-mail-topic
+  retry-topic: send-mail-retry-topic
+  dead-letter-topic: send-mail-dead-letter-topic

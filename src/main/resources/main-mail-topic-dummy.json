@@ -1,0 +1,189 @@
+[
+  {
+    "from": "alice@company.com",
+    "to": ["bob@example.com"],
+    "cc": [],
+    "bcc": [],
+    "subject": "Project Update",
+    "text": "Hi Bob, here is the latest update on the project.",
+    "html": null,
+    "attachments": [],
+    "headers": {},
+    "replyTo": null,
+    "messageId": "<msg1@company.com>",
+    "inReplyTo": null,
+    "references": []
+  },
+  {
+    "from": "carol@company.com",
+    "to": ["dave@example.com"],
+    "cc": ["eve@example.com"],
+    "bcc": [],
+    "subject": "Meeting Invitation",
+    "text": null,
+    "html": "<p>Please join the meeting at 10 AM.</p>",
+    "attachments": [],
+    "headers": {
+      "X-Meeting-ID": "98765"
+    },
+    "replyTo": "carol@company.com",
+    "messageId": "<msg2@company.com>",
+    "inReplyTo": null,
+    "references": []
+  },
+  {
+    "from": "frank@service.com",
+    "to": ["grace@example.com"],
+    "cc": [],
+    "bcc": ["heidi@example.com"],
+    "subject": "Confidential Report",
+    "text": "Please see the attached confidential report.",
+    "html": null,
+    "attachments": [
+      {
+        "fileName": "report.pdf",
+        "content": "BASE64_ENCODED_STRING",
+        "contentType": "application/pdf"
+      }
+    ],
+    "headers": {},
+    "replyTo": null,
+    "messageId": "<msg3@service.com>",
+    "inReplyTo": null,
+    "references": []
+  },
+  {
+    "from": "info@newsletter.com",
+    "to": ["subscriber1@example.com", "subscriber2@example.com"],
+    "cc": [],
+    "bcc": [],
+    "subject": "Monthly Newsletter",
+    "text": "Check out our latest news.",
+    "html": "<h1>Latest News</h1>",
+    "attachments": [],
+    "headers": {},
+    "replyTo": "support@newsletter.com",
+    "messageId": "<msg4@newsletter.com>",
+    "inReplyTo": null,
+    "references": []
+  },
+  {
+    "from": "support@helpdesk.com",
+    "to": ["user@example.com"],
+    "cc": [],
+    "bcc": [],
+    "subject": "Ticket Update",
+    "text": "Your ticket has been updated.",
+    "html": null,
+    "attachments": [],
+    "headers": {
+      "X-Ticket-ID": "123456"
+    },
+    "replyTo": null,
+    "messageId": "<msg5@helpdesk.com>",
+    "inReplyTo": "<oldmsg@helpdesk.com>",
+    "references": ["<oldmsg@helpdesk.com>"]
+  },
+  {
+    "from": "admin@platform.com",
+    "to": ["user@example.com"],
+    "cc": ["manager@platform.com"],
+    "bcc": ["auditor@platform.com"],
+    "subject": "Account Review",
+    "text": null,
+    "html": "<p>Your account is under review.</p>",
+    "attachments": [],
+    "headers": {},
+    "replyTo": "admin@platform.com",
+    "messageId": "<msg6@platform.com>",
+    "inReplyTo": null,
+    "references": []
+  },
+  {
+    "from": "events@community.org",
+    "to": ["member@example.com"],
+    "cc": [],
+    "bcc": [],
+    "subject": "Event Reminder",
+    "text": "Don't forget the event tomorrow!",
+    "html": null,
+    "attachments": [
+      {
+        "fileName": "event.ics",
+        "content": "BASE64_ENCODED_STRING",
+        "contentType": "text/calendar"
+      }
+    ],
+    "headers": {},
+    "replyTo": null,
+    "messageId": "<msg7@community.org>",
+    "inReplyTo": null,
+    "references": []
+  },
+  {
+    "from": "billing@shop.com",
+    "to": ["customer@example.com"],
+    "cc": [],
+    "bcc": [],
+    "subject": "Your Invoice",
+    "text": null,
+    "html": "<p>Invoice attached.</p>",
+    "attachments": [
+      {
+        "fileName": "invoice.pdf",
+        "content": "BASE64_ENCODED_STRING",
+        "contentType": "application/pdf"
+      },
+      {
+        "fileName": "terms.txt",
+        "content": "BASE64_ENCODED_STRING",
+        "contentType": "text/plain"
+      }
+    ],
+    "headers": {},
+    "replyTo": null,
+    "messageId": "<msg8@shop.com>",
+    "inReplyTo": null,
+    "references": []
+  },
+  {
+    "from": "offers@store.com",
+    "to": ["shopper@example.com"],
+    "cc": [],
+    "bcc": [],
+    "subject": "Special Discount",
+    "text": "Enjoy your discount coupon.",
+    "html": null,
+    "attachments": [
+      {
+        "fileName": "coupon.png",
+        "content": "BASE64_ENCODED_STRING",
+        "contentType": "image/png"
+      }
+    ],
+    "headers": {
+      "X-Campaign": "Spring2025"
+    },
+    "replyTo": null,
+    "messageId": "<msg9@store.com>",
+    "inReplyTo": null,
+    "references": []
+  },
+  {
+    "from": "notifications@system.com",
+    "to": ["admin@example.com"],
+    "cc": [],
+    "bcc": [],
+    "subject": "System Alert",
+    "text": "A critical alert has been triggered.",
+    "html": null,
+    "attachments": [],
+    "headers": {
+      "X-Alert-Level": "critical"
+    },
+    "replyTo": "alerts@system.com",
+    "messageId": "<msg10@system.com>",
+    "inReplyTo": "<msg8@system.com>",
+    "references": ["<msg8@system.com>", "<msg5@system.com>"]
+  }
+]

@@ -1,0 +1,34 @@
+spring:
+  kafka:
+    main-mail-claster:
+      bootstrap-servers: localhost:9092
+      topic: test-send-mail-topic
+      consumer:
+        group-id: test-main-producer-group
+        concurrency: 1
+    retry-mail-claster:
+      bootstrap-servers: localhost:9092
+      topic: test-send-mail-retry-topic
+      consumer:
+        group-id: test-retry-producer-group
+        max-retries: 2
+        concurrency: 1
+    dead-letter-mail-claster:
+      bootstrap-servers: localhost:9092
+      topic: test-send-mail-dead-letter-topic
+      consumer:
+        group-id: test-dead-letter-producer-group
+        concurrency: 1
+  mail:
+    host: localhost
+    port: 25
+    username: test
+    password: test
+
+kafka:
+  retry-consume-interval-minutes: 1
+  retry-consume-duration-minutes: 1
+
+logging:
+  level:
+    dev.tahakara.ulak: DEBUG
